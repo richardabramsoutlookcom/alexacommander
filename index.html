@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speak to Alexa</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#232f3e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>🔊 Speak to Alexa</h1>
+            <p class="subtitle">Tap a button to speak commands</p>
+        </header>
+
+        <main>
+            <!-- Command Buttons Grid -->
+            <section class="buttons-section">
+                <div id="buttons-grid" class="buttons-grid">
+                    <!-- Buttons will be dynamically added here -->
+                </div>
+                <button id="add-button" class="add-button">
+                    <span class="plus-icon">+</span>
+                    <span>Add New Command</span>
+                </button>
+            </section>
+        </main>
+
+        <!-- Add/Edit Modal -->
+        <div id="modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-title">Add New Command</h2>
+                    <button id="close-modal" class="close-button">&times;</button>
+                </div>
+                <form id="command-form">
+                    <div class="form-group">
+                        <label for="button-name">Button Name</label>
+                        <input type="text" id="button-name" placeholder="e.g., Everything On" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="command-text">What to say to Alexa</label>
+                        <textarea id="command-text" placeholder="e.g., Alexa, turn on all lights" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="button-color">Button Color</label>
+                        <div class="color-picker">
+                            <input type="color" id="button-color" value="#00a8e1">
+                            <div class="preset-colors">
+                                <button type="button" class="color-preset" data-color="#00a8e1" style="background:#00a8e1"></button>
+                                <button type="button" class="color-preset" data-color="#ff9900" style="background:#ff9900"></button>
+                                <button type="button" class="color-preset" data-color="#48bb78" style="background:#48bb78"></button>
+                                <button type="button" class="color-preset" data-color="#ed64a6" style="background:#ed64a6"></button>
+                                <button type="button" class="color-preset" data-color="#9f7aea" style="background:#9f7aea"></button>
+                                <button type="button" class="color-preset" data-color="#f56565" style="background:#f56565"></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="voice-select">Voice</label>
+                        <select id="voice-select">
+                            <!-- Voices will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="speech-rate">Speech Rate</label>
+                        <input type="range" id="speech-rate" min="0.5" max="2" step="0.1" value="1">
+                        <span id="rate-value">1.0x</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="speech-volume">Volume</label>
+                        <input type="range" id="speech-volume" min="0" max="1" step="0.1" value="1">
+                        <span id="volume-value">100%</span>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" id="test-speech" class="btn-secondary">🔊 Test</button>
+                        <button type="submit" class="btn-primary">Save Command</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Settings Panel -->
+        <div id="settings-panel" class="settings-panel hidden">
+            <div class="settings-content">
+                <h3>Settings</h3>
+                <div class="form-group">
+                    <label for="global-volume">Global Volume</label>
+                    <input type="range" id="global-volume" min="0" max="1" step="0.1" value="1">
+                </div>
+                <button id="export-commands" class="btn-secondary">Export Commands</button>
+                <button id="import-commands" class="btn-secondary">Import Commands</button>
+                <input type="file" id="import-file" accept=".json" hidden>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
